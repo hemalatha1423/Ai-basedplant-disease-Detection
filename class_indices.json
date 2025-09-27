@@ -1,0 +1,118 @@
+{
+    "0": {
+        "plant": "Apple",
+        "disease": "Apple Scab"
+    },
+    "1": {
+        "plant": "Apple",
+        "disease": "Black Rot"
+    },
+    "2": {
+        "plant": "Apple",
+        "disease": "Cedar Apple Rust"
+    },
+    "3": {
+        "plant": "Apple",
+        "disease": "Healthy"
+    },
+    "4": {
+        "plant": "Bell Pepper",
+        "disease": "Bacterial Spot"
+    },
+    "5": {
+        "plant": "Bell Pepper",
+        "disease": "Healthy"
+    },
+    "6": {
+        "plant": "Cherry",
+        "disease": "Healthy"
+    },
+    "7": {
+        "plant": "Cherry",
+        "disease": "Powdery Mildew"
+    },
+    "8": {
+        "plant": "Corn(Maize)",
+        "disease": "Cercospora Leaf Spot"
+    },
+    "9": {
+        "plant": "Corn(Maize)",
+        "disease": "Common Rust"
+    },
+    "10": {
+        "plant": "Corn(Maize)",
+        "disease": "Healthy"
+    },
+    "11": {
+        "plant": "Corn(Maize)",
+        "disease": "Northern Leaf Blight"
+    },
+    "12": {
+        "plant": "Grape",
+        "disease": "Black Rot"
+    },
+    "13": {
+        "plant": "Grape",
+        "disease": "Esca (Black Measles)"
+    },
+    "14": {
+        "plant": "Grape",
+        "disease": "Healthy"
+    },
+    "15": {
+        "plant": "Grape",
+        "disease": "Leaf Blight"
+    },
+    "16": {
+        "plant": "Peach",
+        "disease": "Bacterial Spot"
+    },
+    "17": {
+        "plant": "Peach",
+        "disease": "Healthy"
+    },
+    "18": {
+        "plant": "Potato",
+        "disease": "Early Blight"
+    },
+    "19": {
+        "plant": "Potato",
+        "disease": "Healthy"
+    },
+    "20": {
+        "plant": "Potato",
+        "disease": "Late Blight"
+    },
+    "21": {
+        "plant": "Strawberry",
+        "disease": "Healthy"
+    },
+    "22": {
+        "plant": "Strawberry",
+        "disease": "Leaf Scorch"
+    },
+    "23": {
+        "plant": "Tomato",
+        "disease": "Bacterial Spot"
+    },
+    "24": {
+        "plant": "Tomato",
+        "disease": "Early Blight"
+    },
+    "25": {
+        "plant": "Tomato",
+        "disease": "Healthy"
+    },
+    "26": {
+        "plant": "Tomato",
+        "disease": "Late Blight"
+    },
+    "27": {
+        "plant": "Tomato",
+        "disease": "Septoria Leaf Spot"
+    },
+    "28": {
+        "plant": "Tomato",
+        "disease": "Yellow Leaf Curl Virus"
+    }
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Disease Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Arial', sans-serif;
+      background: url("{{ url_for('static', filename='images/image.png') }}") no-repeat center center/cover;
+      color: white;
+      text-align: center;
+    }
+    .overlay {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 40px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 600px;
+    }
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 25px;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+    }
+    input[type=file] {
+      margin: 20px 0;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      font-size: 1rem;
+    }
+    button {
+      padding: 14px 30px;
+      font-size: 1.3rem;
+      background-color: #4CAF50;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #45a049;
+      transform: scale(1.05);
+    }
+    #result {
+      margin-top: 25px;
+      font-size: 1.2rem;
+      color: #fff;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+    }
+    #preview {
+      margin-top: 20px;
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 8px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <h1>🌾 Plant Disease Detection 🌱</h1>
+    <form id="upload-form" enctype="multipart/form-data">
+      <input type="file" name="file" id="file-input" accept="image/*" required><br>
+      <img id="preview" src="#" alt="Image Preview" style="display:none;"><br>
+      <button type="submit">Predict</button>
+    </form>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('upload-form');
+    const resultDiv = document.getElementById('result');
+    const previewImg = document.getElementById('preview');
+    const fileInput = document.getElementById('file-input');
+
+    // Show image preview
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          previewImg.src = e.target.result;
+          previewImg.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Submit image and get prediction
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      resultDiv.innerHTML = "Predicting...";
+
+      try {
+        const response = await fetch('/', {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await response.json();
+        if (data.error) {
+          resultDiv.innerHTML = `<span style="color:red;">${data.error}</span>`;
+        } else {
+          resultDiv.innerHTML = `
+            <strong>Plant:</strong> ${data.plant} <br>
+            <strong>Disease:</strong> ${data.disease}
+          `;
+        }
+      } catch (err) {
+        resultDiv.innerHTML = `<span style="color:red;">Error: ${err}</span>`;
+      }
+    });
+  </script>
+</body>
+</html>

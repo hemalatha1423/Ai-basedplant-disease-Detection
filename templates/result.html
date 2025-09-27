@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediction Result</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: url("{{ url_for('static', filename='images/image.png') }}") no-repeat center center/cover;
+    }
+    .overlay {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 50px;
+      border-radius: 15px;
+      text-align: center;
+      color: white;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 1.4rem;
+      margin: 10px 0;
+    }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+    a:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    {% if result %}
+      <h2>🌿 Prediction Result 🌱</h2>
+      <p><b>Plant:</b> {{ result['plant'] }}</p>
+      <p><b>Disease:</b> {{ result['disease'] }}</p>
+    {% else %}
+      <h2>No Image Uploaded</h2>
+      <p>Please try again.</p>
+    {% endif %}
+    <a href="{{ url_for('upload_page') }}">Upload Another Image</a>
+  </div>
+</body>
+</html>
